@@ -3,7 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this is
-Mark Slinde's one-page portfolio: plain HTML, CSS and JS with no build step, no package manager, no tests and no linter. It deploys to GitHub Pages from `main` (repo root) at https://mslinde.github.io. Every push to `main` goes live within a minute or two, so commit and push only when the user explicitly asks.
+Mark Slinde's one-page portfolio: plain HTML, CSS and JS with no build step, no package manager, no tests and no linter. It is set up for GitHub Pages from `main` (repo root) at https://mslinde.github.io, but **the site is unpublished on purpose while it's in progress** (since 2026-12-16): pushes to `main` deploy nothing and the URL returns GitHub's "Site not found" 404. Don't re-enable Pages or suggest going live unless the user asks. To republish, the user sets repo Settings → Pages → Source to "Deploy from a branch", `main` / root; after that every push goes live within a minute or two. The repo itself stays public, so commit and push only when the user explicitly asks.
 
 Most content is still placeholder (see the table in README.md). Don't invent real content (bio, contact email, links). Ask the user for it.
 
@@ -13,7 +13,7 @@ Most content is still placeholder (see the table in README.md). Don't invent rea
   - Smooth scrolling doesn't run in headless mode. Pass `--force-prefers-reduced-motion` to test scroll positions.
   - Headless enforces a ~500px minimum viewport, so "375px" screenshots are really 500px wide.
 - Do test edits (extra cards, injected scripts) on a copy in the scratchpad, never in the repo.
-- After pushing, poll `curl -s https://mslinde.github.io/?t=$RANDOM` for the new markup to confirm the deploy.
+- Once Pages is republished: after pushing, poll `curl -s https://mslinde.github.io/?t=$RANDOM` for the new markup to confirm the deploy. Pages caches responses for up to 10 minutes, so stale copies can persist briefly.
 
 ## Architecture
 - **`index.html`:** one page, with sections `#about`, `#projects`, `#experience`, `#contact`. Projects are `<article class="card">` blocks inside `.carousel > .cards`. Adding a project means copying a card plus an `assets/img/project-N.svg` (640×400 gradient placeholder).
