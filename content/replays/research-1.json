@@ -1,0 +1,316 @@
+{
+ "agent": "research",
+ "recordedAt": "2026-12-23",
+ "prompt": "What are the trade-offs between server-sent events and WebSockets for streaming updates?",
+ "events": [
+  {
+   "t": 1660,
+   "ev": {
+    "type": "thinking",
+    "id": "sevt_013i8arL6i5k6cwQxXEPAG9g"
+   }
+  },
+  {
+   "t": 4299,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01A3LKtDRKV4PXpFeQdkVYKt",
+    "tool": "web_search",
+    "detail": "server-sent events vs WebSockets trade-offs"
+   }
+  },
+  {
+   "t": 4576,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_011c1NBCW26qD5w28oNQKoNZ",
+    "toolId": "sevt_01A3LKtDRKV4PXpFeQdkVYKt",
+    "ok": true,
+    "sources": [
+     {
+      "title": "WebSockets vs Server-Sent Events: how to choose the right one for production",
+      "url": "https://ably.com/blog/websockets-vs-sse"
+     },
+     {
+      "title": "WebSockets vs SSE vs Long-Polling vs WebRTC vs WebTransport | RxDB",
+      "url": "https://rxdb.info/articles/websockets-sse-polling-webrtc-webtransport.html"
+     },
+     {
+      "title": "SSE vs WebSockets: Differences and Which to Use",
+      "url": "https://www.svix.com/resources/faq/websocket-vs-sse/"
+     },
+     {
+      "title": "Server-Sent Events vs WebSockets: Key Differences and Use Cases in 2026",
+      "url": "https://www.nimbleway.com/blog/server-sent-events-vs-websockets-what-is-the-difference-2026-guide"
+     },
+     {
+      "title": "How to use server-sent events vs WebSockets | Cadence blog",
+      "url": "https://cadence.withremote.ai/blog/sse-vs-websockets"
+     }
+    ]
+   }
+  },
+  {
+   "t": 4976,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_0183gPNUyWYg7PsAkwYcLNsX",
+    "tool": "web_search",
+    "detail": "MDN Using server-sent events"
+   }
+  },
+  {
+   "t": 5660,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01XTY88CUmNpRy3QPTBmS5xM",
+    "tool": "web_search",
+    "detail": "WebSockets HTTP/2 connection limit EventSource"
+   }
+  },
+  {
+   "t": 5826,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01QskDoDZwP5xycxtnRW1Dx5",
+    "toolId": "sevt_0183gPNUyWYg7PsAkwYcLNsX",
+    "ok": true,
+    "sources": [
+     {
+      "title": "Using server-sent events - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+     },
+     {
+      "title": "Server-sent events - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+     },
+     {
+      "title": "EventSource - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource"
+     },
+     {
+      "title": "Using server-sent events - Web APIs | MDN",
+      "url": "https://devdoc.net/web/developer.mozilla.org/en-US/docs/Server-sent_events/Using_server-sent_events.html"
+     },
+     {
+      "title": "content/files/en-us/web/api/server-sent_events/using_server-sent_events/index.md at main · mdn/content · GitHub",
+      "url": "https://github.com/mdn/content/blob/main/files/en-us/web/api/server-sent_events/using_server-sent_events/index.md?plain=1"
+     }
+    ]
+   }
+  },
+  {
+   "t": 6537,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01HnkWNkSP5iymX9JfYjZggv",
+    "toolId": "sevt_01XTY88CUmNpRy3QPTBmS5xM",
+    "ok": true,
+    "sources": [
+     {
+      "title": "EventSource - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource"
+     },
+     {
+      "title": "Connection-Count Trade-offs: SSE vs WebSockets — Server-Sent Events",
+      "url": "https://www.server-sent-events.com/sse-protocol-fundamentals-architecture/sse-vs-websockets-vs-http-polling/connection-count-tradeoffs-sse-vs-websockets/"
+     },
+     {
+      "title": "The Pitfalls of EventSource over HTTP/1.1 – text/plain",
+      "url": "https://textslashplain.com/2019/12/04/the-pitfalls-of-eventsource-over-http-1-1/"
+     },
+     {
+      "title": "Server-Sent Events vs WebSockets vs Long Polling: A 2026 Developer Guide | AllDevToolsHub Log | AllDevToolsHub",
+      "url": "https://www.alldevtoolshub.com/blog/server-sent-events-vs-websockets-vs-long-polling/"
+     },
+     {
+      "title": "Server-Sent Events Beat WebSockets for 95% of Real-Time Apps (Here's Why) - DEV Community",
+      "url": "https://dev.to/polliog/server-sent-events-beat-websockets-for-95-of-real-time-apps-heres-why-a4l"
+     }
+    ]
+   }
+  },
+  {
+   "t": 10203,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01XyiXX4zrWoeTJEoFfddHXU",
+    "tool": "web_fetch",
+    "detail": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+   }
+  },
+  {
+   "t": 10299,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_013trKbRwt1phPVycwB9VWZJ",
+    "toolId": "sevt_01XyiXX4zrWoeTJEoFfddHXU",
+    "ok": true
+   }
+  },
+  {
+   "t": 10809,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_015C5h1an3tWFRvqWddaJAsw",
+    "tool": "web_fetch",
+    "detail": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource"
+   }
+  },
+  {
+   "t": 10902,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01E3smbgxL2vkszcWWhkRCzT",
+    "toolId": "sevt_015C5h1an3tWFRvqWddaJAsw",
+    "ok": true
+   }
+  },
+  {
+   "t": 11583,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01XrRz3SRAbV9WKTStEBkwoZ",
+    "tool": "web_fetch",
+    "detail": "https://ably.com/blog/websockets-vs-sse"
+   }
+  },
+  {
+   "t": 11692,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_016r5rNvFAa8ac762v1bF3kS",
+    "toolId": "sevt_01XrRz3SRAbV9WKTStEBkwoZ",
+    "ok": true
+   }
+  },
+  {
+   "t": 12254,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_019JT3obNG7yhy6jEHaU34tJ",
+    "tool": "web_fetch",
+    "detail": "https://textslashplain.com/2019/12/04/the-pitfalls-of-eventsource-over-http-1-1/"
+   }
+  },
+  {
+   "t": 12422,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01AeCWoSLKdM8SVo2joSyiHk",
+    "toolId": "sevt_019JT3obNG7yhy6jEHaU34tJ",
+    "ok": true
+   }
+  },
+  {
+   "t": 14034,
+   "ev": {
+    "type": "thinking",
+    "id": "sevt_01NSopo4UAHd3TWmhUbFMMjC"
+   }
+  },
+  {
+   "t": 18844,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_018XMv6VTm6xaj7ZGFu4rp4v",
+    "tool": "web_fetch",
+    "detail": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource"
+   }
+  },
+  {
+   "t": 18951,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01RBhZeUViu5sjCCGf67BX8T",
+    "toolId": "sevt_018XMv6VTm6xaj7ZGFu4rp4v",
+    "ok": true
+   }
+  },
+  {
+   "t": 19500,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01SdupDC2z2BQVfQ2ceVGiMj",
+    "tool": "web_fetch",
+    "detail": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+   }
+  },
+  {
+   "t": 19617,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_014ZXjS6THu9kYEHWJtF1UtN",
+    "toolId": "sevt_01SdupDC2z2BQVfQ2ceVGiMj",
+    "ok": true
+   }
+  },
+  {
+   "t": 20226,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01X2FZMPK2661LxNDukGRBhS",
+    "tool": "web_fetch",
+    "detail": "https://textslashplain.com/2019/12/04/the-pitfalls-of-eventsource-over-http-1-1/"
+   }
+  },
+  {
+   "t": 20334,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01HJJfHLQjoXm55ZWAnvswpE",
+    "toolId": "sevt_01X2FZMPK2661LxNDukGRBhS",
+    "ok": true
+   }
+  },
+  {
+   "t": 21187,
+   "ev": {
+    "type": "tool",
+    "id": "sevt_01Sc7Y2NoWDo6QRtVdQTRq26",
+    "tool": "web_fetch",
+    "detail": "https://ably.com/blog/websockets-vs-sse"
+   }
+  },
+  {
+   "t": 21331,
+   "ev": {
+    "type": "tool_result",
+    "id": "sevt_01RGRCGkx8FDDqXRGEJgqTVh",
+    "toolId": "sevt_01Sc7Y2NoWDo6QRtVdQTRq26",
+    "ok": true
+   }
+  },
+  {
+   "t": 28811,
+   "ev": {
+    "type": "thinking",
+    "id": "sevt_01LHuBL9Z13DhUb3Gk3sjSNj"
+   }
+  },
+  {
+   "t": 31782,
+   "ev": {
+    "type": "message",
+    "id": "sevt_0143VheW394SJBzn6QAPTita",
+    "text": "# Server-Sent Events vs. WebSockets: the trade-offs\n\n**Direction of data.** This is the main deciding factor. WebSockets give you one full-duplex connection after a single HTTP handshake, so the client and the server can both send messages at any time [3]. Server-sent events (SSE) only go one way, from server to client, so the client can't send events back over the same connection [1][2]. MDN says that makes SSE \"an excellent choice\" when the client never needs to send messages [2]. Ably warns that if a feature later needs even a small amount of client input, such as a stop button or a read receipt, you either add a second channel (usually a plain HTTP POST) or move to WebSockets [3].\n\n**Simplicity and reconnection.** SSE runs over ordinary HTTP using the browser's EventSource API. The server sends a `text/event-stream` response, and the stream format lets it set event IDs and a `retry` delay that the browser waits before reconnecting [1]. Browsers reconnect automatically [3]. A dropped WebSocket doesn't reconnect by itself, so you have to write reconnection and connection-state handling yourself [3].\n\n**Data format.** WebSockets carry both binary and UTF-8 text. SSE is UTF-8 text only, which rules it out for binary data such as audio [3].\n\n**Connection limits.** Without HTTP/2, SSE shares the browser's limit of six connections per domain, across all tabs. Chrome and Firefox have marked this \"Won't fix.\" HTTP/2 raises the limit to a negotiated number of streams, 100 by default [1][2]. A Microsoft Edge networking PM described a webmail app slowing to a crawl because SSE streams in several tabs used up all six slots. He also noted that HTTP/2 doesn't fully solve it, because inspecting proxies can downgrade connections to HTTP/1.1. WebSockets have a much higher per-host limit: 255 in Chromium [4].\n\n**Networks and fallbacks.** Ably says some corporate firewalls that inspect packets have trouble with WebSockets but leave SSE alone, and that SSE can be polyfilled in JavaScript while WebSockets can't [3]. Ably sells a real-time messaging platform, so take these points as practical advice, not measured data.\n\n**Summary.** For one-way feeds like notifications, live scores or AI token streaming, use SSE over HTTP/2. For two-way, high-volume or binary traffic like chat, games or collaborative editing, use WebSockets and plan to handle reconnection yourself [3].\n\n### Sources\n1. Using server-sent events – Web APIs | MDN — https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events\n2. EventSource – Web APIs | MDN — https://developer.mozilla.org/en-US/docs/Web/API/EventSource\n3. WebSockets vs Server-Sent Events: how to choose the right one for production (Ably) — https://ably.com/blog/websockets-vs-sse\n4. The Pitfalls of EventSource over HTTP/1.1 (text/plain, Eric Lawrence) — https://textslashplain.com/2019/12/04/the-pitfalls-of-eventsource-over-http-1-1/"
+   }
+  },
+  {
+   "t": 31855,
+   "ev": {
+    "type": "usage",
+    "id": "sevt_01DsWbgWoaRa9G1fEgDqsyDX",
+    "costCents": 25
+   }
+  },
+  {
+   "t": 31855,
+   "ev": {
+    "type": "done",
+    "id": "sevt_01U27kPaUHxypbHmbhyrM9Ev",
+    "reason": "end_turn"
+   }
+  }
+ ]
+}

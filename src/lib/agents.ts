@@ -50,7 +50,7 @@ export const agents: AgentInfo[] = [
       agent: "./agents/research/agent.md",
       environment: "./environments/research.yaml",
     },
-    replays: [],
+    replays: ["research-1"],
     maxCostCents: 100,
   },
   {
@@ -73,7 +73,7 @@ export const agents: AgentInfo[] = [
       agent: "./agents/hello/agent.md",
       environment: "./environments/hello.yaml",
     },
-    replays: [],
+    replays: ["hello-1"],
     maxCostCents: 25,
   },
 ];

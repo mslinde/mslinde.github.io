@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "invite": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/invite.ts"
+    "invite": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/invite.ts",
+    "record-replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-replay.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

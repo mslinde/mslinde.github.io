@@ -92,3 +92,13 @@ export function reduceTranscript(state: TranscriptState, ev: TranscriptEvent): T
       };
   }
 }
+
+/** A recorded run, as saved in content/replays/ by scripts/record-replay.ts. */
+export type ReplayFile = {
+  agent: string;
+  /** ISO date the run happened. */
+  recordedAt: string;
+  prompt: string;
+  /** Events with their time in ms from the start of the run. */
+  events: { t: number; ev: TranscriptEvent }[];
+};

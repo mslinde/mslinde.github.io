@@ -1,0 +1,31 @@
+{
+ "agent": "hello",
+ "recordedAt": "2026-12-23",
+ "prompt": "Say hello and tell me what you can do.",
+ "events": [
+  {
+   "t": 2025,
+   "ev": {
+    "type": "message",
+    "id": "sevt_01QuGoraEm8e4RVP5D2UKNFr",
+    "text": "Hello, and thanks for stopping by! I'm the hello agent on Mark Slinde's portfolio site. Mark built this site and this agent so visitors can see a live Claude agent respond in real time.\n\nI can answer questions and explain ideas. I can also help you think through a problem, draft or edit short pieces of writing, or just chat. I have no tools, so I can't search the web, browse pages, run code or read files. If you need any of that, try the research agent on this same site.\n\nWhat would you like to talk about?"
+   }
+  },
+  {
+   "t": 2101,
+   "ev": {
+    "type": "usage",
+    "id": "sevt_013ZuW2NTP2Cd4yoTAxbHzwQ",
+    "costCents": 2
+   }
+  },
+  {
+   "t": 2101,
+   "ev": {
+    "type": "done",
+    "id": "sevt_01FwNoSv6YWrzzYj3hcVhXC1",
+    "reason": "end_turn"
+   }
+  }
+ ]
+}

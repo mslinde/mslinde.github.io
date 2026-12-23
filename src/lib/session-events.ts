@@ -1,4 +1,5 @@
-import "server-only";
+// Plain mapping code with no secrets: the stream route uses it, and so does
+// scripts/record-replay.ts, which Node runs directly.
 import type {
   BetaManagedAgentsSessionEvent,
   BetaManagedAgentsStreamSessionEvents,
