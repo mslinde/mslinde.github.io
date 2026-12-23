@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { AgentInfo } from "@/lib/agents";
-import { getInvite } from "@/lib/invites";
+import { getInvite, inviteLinkFailed } from "@/lib/invites";
 import RunForm from "./RunForm";
 import styles from "./LiveRun.module.css";
 
@@ -10,11 +10,12 @@ export default async function LiveRun({ agent }: { agent: AgentInfo }) {
   const invite = await getInvite();
 
   if (!invite) {
+    const failed = await inviteLinkFailed();
     return (
       <div className={styles.box}>
         <p>
-          Running this agent live needs an invite.{" "}
-          <Link href="/#contact">Ask Mark for an invite link.</Link>
+          {failed ? "That invite link has expired or isn't valid. " : "Running this agent live needs an invite. "}
+          <Link href="/#contact">{failed ? "Ask Mark for a new one." : "Ask Mark for an invite link."}</Link>
         </p>
       </div>
     );

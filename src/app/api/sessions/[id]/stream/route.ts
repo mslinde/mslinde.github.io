@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { getAgent } from "@/lib/agents";
 import { anthropic } from "@/lib/anthropic";
 import { getInvite } from "@/lib/invites";
+import { settleRun } from "@/lib/limits";
 import { jsonError } from "@/lib/request";
 import { isTerminal, toTranscriptEvents } from "@/lib/session-events";
 import type { TranscriptEvent } from "@/lib/transcript";
@@ -23,9 +25,11 @@ export async function GET(req: Request, ctx: RouteContext<"/api/sessions/[id]/st
   const { id } = await ctx.params;
   if (!/^sesn_[A-Za-z0-9]+$/.test(id)) return jsonError(404, "No such run.");
 
+  let metadata: Record<string, string>;
   try {
     const session = await anthropic.beta.sessions.retrieve(id);
-    if (session.metadata?.site !== "portfolio" || session.metadata?.invite !== invite.name) {
+    metadata = session.metadata ?? {};
+    if (metadata.site !== "portfolio" || metadata.invite !== invite.name) {
       return jsonError(404, "No such run.");
     }
   } catch (err) {
@@ -62,6 +66,14 @@ export async function GET(req: Request, ctx: RouteContext<"/api/sessions/[id]/st
       heartbeat = setInterval(() => write(": ping\n\n"), HEARTBEAT_MS);
 
       const seen = new Set<string>();
+      let costCents: number | undefined;
+      const reservedCents = getAgent(metadata.agent)?.maxCostCents;
+      // Replace the run's reserved cost with its real cost (once per session).
+      const settle = () =>
+        reservedCents !== undefined && metadata.month
+          ? settleRun({ sessionId: id, invite: invite.name, month: metadata.month, reservedCents, costCents })
+              .catch((err) => console.error("Failed to settle run cost", err))
+          : Promise.resolve();
       // Returns true when the run is over.
       const handle = async (ev: Parameters<typeof toTranscriptEvents>[0]): Promise<boolean> => {
         if ("id" in ev && ev.id) {
@@ -73,9 +85,16 @@ export async function GET(req: Request, ctx: RouteContext<"/api/sessions/[id]/st
                 .send(id, { events: [{ type: "user.tool_confirmation", tool_use_id: ev.id, result: "deny", deny_message: "No one is available to approve this call." }] })
                 .catch((err) => console.error("Failed to deny tool call", err));
             }
-            toTranscriptEvents(ev).forEach(send);
+            for (const out of toTranscriptEvents(ev)) {
+              if (out.type === "usage") costCents = out.costCents;
+              send(out);
+            }
           }
-          return isTerminal(ev);
+          if (isTerminal(ev)) {
+            await settle();
+            return true;
+          }
+          return false;
         }
         toTranscriptEvents(ev).forEach(send); // live text previews carry no id
         return false;

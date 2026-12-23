@@ -1,21 +1,15 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { INVITE_COOKIE, INVITE_ERROR_COOKIE, verifyInvite, type Invite } from "./invite-code";
 
-// Invite codes for live agent runs. Visitors arrive with ?invite=<code>;
-// proxy.ts validates it and stores it in this httpOnly cookie.
+// Visitors arrive with ?invite=<code>; proxy.ts checks it and stores it in
+// an httpOnly cookie. Every request re-checks the cookie, so expiry, the
+// denylist and a new secret take effect at once.
 //
-// Phase 5 adds HMAC-signed codes (INVITE_SECRET). Until then no cookie is
-// valid. For local testing only, `DEV_INVITE=1 npm run dev` treats every
-// visitor as invited; it never applies outside `next dev`.
+// For local testing only, `DEV_INVITE=1 npm run dev` treats every visitor
+// as invited; it never applies outside `next dev`.
 
-export const INVITE_COOKIE = "invite";
-
-export type Invite = { name: string; expires: Date };
-
-export function verifyInvite(code: string | undefined): Invite | null {
-  void code;
-  return null;
-}
+export type { Invite };
 
 /** The current visitor's invite, or null. Reads request cookies. */
 export async function getInvite(): Promise<Invite | null> {
@@ -26,4 +20,9 @@ export async function getInvite(): Promise<Invite | null> {
     return { name: "dev", expires: new Date(8.64e15) }; // a fixed date: no clock reads in render
   }
   return verifyInvite(code);
+}
+
+/** True when the visitor's last invite link was expired or invalid. */
+export async function inviteLinkFailed(): Promise<boolean> {
+  return (await cookies()).has(INVITE_ERROR_COOKIE);
 }
