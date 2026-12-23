@@ -1,0 +1,6 @@
+# Cloud environment for the hello agent. The agent has no tools, so the
+# sandbox gets no network access at all.
+name: portfolio-hello
+config:
+  type: cloud
+  networking: {type: limited}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "origin": {
+    "base_url": "https://api.anthropic.com",
+    "organization_id": "b6eec6e1-e824-4286-b3fe-c0c4a31e1102",
+    "workspace_id": "wrkspc_014M7E4KwpBk6g1jbCuoHY4U"
+  },
+  "resources": {
+    "./agents/hello/agent.md": {
+      "kind": "agent",
+      "id": "agent_01HZTCUuzGjJjXoUCKWtvqXy",
+      "version": "1",
+      "hash": "ce7c0508df4a08ce90fd8553612a0fdb",
+      "stamp": "1"
+    },
+    "./agents/research/agent.md": {
+      "kind": "agent",
+      "id": "agent_01JBGCnmYjW6fJnQjaYyXEgt",
+      "version": "1",
+      "hash": "cffa744c34450c8e8795787a66653914",
+      "stamp": "1"
+    },
+    "./environments/hello.yaml": {
+      "kind": "environment",
+      "id": "env_017KCKBkNnRD9WGUMFP2d2gs",
+      "hash": "f426b488f99eb3a8e91ddb312455cf00",
+      "stamp": "2026-12-23T02:53:09.367400Z"
+    },
+    "./environments/research.yaml": {
+      "kind": "environment",
+      "id": "env_01XV4LGWPgMzjEunupB7rasA",
+      "hash": "a3b3b5f77df9c0dd24b47a2bce72bb50",
+      "stamp": "2026-12-23T02:53:09.723663Z"
+    }
+  }
+}

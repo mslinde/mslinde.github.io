@@ -1,7 +1,8 @@
 // Registry of the agents shown on the site. The agents themselves are
 // defined in agents/<name>/agent.md and synced to Anthropic with `ant apply`.
 //
-// To add an agent: add agents/<name>/agent.md, run `ant apply`, record a
+// To add an agent: add agents/<name>/agent.md (and an environment in
+// environments/), run `ant apply`, record a
 // replay (scripts/record-replay.ts), then add an entry here.
 
 export type AgentInfo = {
@@ -15,8 +16,9 @@ export type AgentInfo = {
   tools: string[];
   guardrails: string[];
   examplePrompts: string[];
-  /** The agent's key in claude-lock.json, written by `ant apply`. */
-  lockKey: string;
+  /** Keys in claude-lock.json (written by `ant apply`) for the agent and
+   *  the environment its sessions run in. */
+  lock: { agent: string; environment: string };
   /** Recorded runs in content/replays/, newest first. */
   replays: string[];
   /** Spending cap for one live run, in US cents. */
@@ -44,7 +46,10 @@ export const agents: AgentInfo[] = [
       "What are the trade-offs between server-sent events and WebSockets for streaming updates?",
       "Summarize the current state of solid-state battery research.",
     ],
-    lockKey: "research",
+    lock: {
+      agent: "./agents/research/agent.md",
+      environment: "./environments/research.yaml",
+    },
     replays: [],
     maxCostCents: 100,
   },
@@ -64,7 +69,10 @@ export const agents: AgentInfo[] = [
       "Live runs need an invite and are rate-limited.",
     ],
     examplePrompts: ["Say hello and tell me what you can do."],
-    lockKey: "hello",
+    lock: {
+      agent: "./agents/hello/agent.md",
+      environment: "./environments/hello.yaml",
+    },
     replays: [],
     maxCostCents: 25,
   },

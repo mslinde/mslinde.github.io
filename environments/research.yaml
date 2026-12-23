@@ -1,0 +1,10 @@
+# Cloud environment for the research agent.
+#
+# Networking is unrestricted because under `limited` networking web_search
+# only returns results from hosts in allowed_hosts, which would rule out
+# open-topic research. The sandbox itself runs nothing: the agent's bash
+# and file tools are off, and it holds no secrets.
+name: portfolio-research
+config:
+  type: cloud
+  networking: {type: unrestricted}
