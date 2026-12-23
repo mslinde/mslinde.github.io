@@ -1,5 +1,5 @@
 .page { padding-top: 48px; padding-bottom: 96px; }
-.page h1 { font-size: clamp(2.2rem, 6vw, 3.25rem); letter-spacing: -0.02em; }
+.title { font-size: clamp(2.2rem, 6vw, 3.25rem); letter-spacing: -0.02em; }
 .back { display: inline-block; margin-bottom: 32px; font-weight: 600; }
 .part { margin-top: 56px; }
 .facts { display: grid; gap: 8px 24px; margin: 0; }

@@ -9,9 +9,9 @@
     "./agents/hello/agent.md": {
       "kind": "agent",
       "id": "agent_01HZTCUuzGjJjXoUCKWtvqXy",
-      "version": "1",
-      "hash": "ce7c0508df4a08ce90fd8553612a0fdb",
-      "stamp": "1"
+      "version": "2",
+      "hash": "54804e8a35a2153372f72760c459f76d",
+      "stamp": "2"
     },
     "./agents/research/agent.md": {
       "kind": "agent",

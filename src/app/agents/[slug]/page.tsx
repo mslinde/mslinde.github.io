@@ -35,7 +35,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
           <span aria-hidden="true">← </span>All agents
         </Link>
         <p className="eyebrow">Agent</p>
-        <h1>{agent.name}</h1>
+        <h1 className={styles.title}>{agent.name}</h1>
         {agent.about.map((p, i) => (
           <p key={i} className="lead">
             {p}
@@ -68,7 +68,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
         <section className={styles.part} aria-labelledby="live">
           <h2 id="live">Run it live</h2>
           <Suspense fallback={<LiveRunFallback />}>
-            <LiveRun />
+            <LiveRun agent={agent} />
           </Suspense>
         </section>
       </article>

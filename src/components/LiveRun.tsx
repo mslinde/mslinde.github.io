@@ -1,12 +1,13 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
-import { INVITE_COOKIE, verifyInvite } from "@/lib/invites";
+import type { AgentInfo } from "@/lib/agents";
+import { getInvite } from "@/lib/invites";
+import RunForm from "./RunForm";
 import styles from "./LiveRun.module.css";
 
 // Reads the invite cookie, so it renders per request; the page around it
 // stays prerendered. Render it inside <Suspense>.
-export default async function LiveRun() {
-  const invite = verifyInvite((await cookies()).get(INVITE_COOKIE)?.value);
+export default async function LiveRun({ agent }: { agent: AgentInfo }) {
+  const invite = await getInvite();
 
   if (!invite) {
     return (
@@ -19,12 +20,7 @@ export default async function LiveRun() {
     );
   }
 
-  // Phase 4 replaces this with the run form, once the session API exists.
-  return (
-    <div className={styles.box}>
-      <p>Live runs are coming soon.</p>
-    </div>
-  );
+  return <RunForm slug={agent.slug} examples={agent.examplePrompts} capCents={agent.maxCostCents} />;
 }
 
 export function LiveRunFallback() {

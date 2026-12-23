@@ -1,0 +1,27 @@
+.wrap { display: grid; gap: 24px; }
+.form {
+  display: grid; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px;
+}
+.label { font-weight: 600; }
+.input {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  resize: vertical;
+}
+.input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.examplesLabel { color: var(--muted); font-size: 0.9rem; }
+.example {
+  font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer;
+  color: var(--text); background: var(--bg-alt);
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+.example:hover:not(:disabled) { border-color: var(--accent); }
+.example:disabled { opacity: 0.6; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.actions button { cursor: pointer; font: inherit; font-weight: 600; }
+.actions button:disabled { opacity: 0.6; cursor: default; transform: none; }
+.cap { color: var(--muted); font-size: 0.9rem; }
+.error { margin: 0; color: var(--text); }
