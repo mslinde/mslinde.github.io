@@ -1,57 +1,83 @@
 # Portfolio site
 
-A one-page portfolio site in plain HTML, CSS and JS. There's no build step, so you edit the files and upload them.
+Mark Slinde's portfolio: a Next.js site with a page for each AI agent Mark
+has built. Anyone can watch a recorded run of each agent; people with an
+invite link can run them live. The agents are
+[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview),
+which Anthropic hosts.
+
+## Running it locally
+Needs Node.js 22.18 or later.
+
+```sh
+npm install
+npm run dev            # http://localhost:3000
+```
+
+Live runs need Anthropic credentials: `ant auth login`, or set
+`ANTHROPIC_API_KEY` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)).
+`DEV_INVITE=1 npm run dev` treats you as invited, so you can try them
+without an invite link. Live runs cost money; recorded runs don't.
+
+Other commands: `npm run lint`, `npm run build`, `npm start` (serves the build).
 
 ## Editing content
-Everything you need to change is in `index.html`. Search for these placeholders:
+Most text is still placeholder. Edit these files:
 
-| Placeholder | Where |
+| What | Where |
 |---|---|
-| `Your Name`, `YN` | `<title>`, meta tags, header logo, hero, footer, `404.html`, `favicon.svg`, `assets/img/og-image.svg` |
-| Tagline and intro | Hero section |
-| About text and skills | `#about` |
-| Projects | `#projects`: copy an `<article class="card">…</article>` block to add a project |
-| Experience | `#experience` timeline |
-| `you@example.com`, GitHub and LinkedIn URLs | `#contact` |
+| Name, tagline, about text, skills, email, social links, resume link | `content/site.ts` |
+| Projects | `content/projects.ts` |
+| Experience timeline | `content/experience.ts` |
+| Agents (descriptions, example prompts, cost caps) | `src/lib/agents.ts` |
+| Images (headshot, project images, social preview) | `public/assets/img/` |
+| Browser-tab icon | `src/app/icon.svg` |
+| Colors | tokens at the top of `src/app/globals.css` (light, then two dark-mode blocks) |
 
-**Images:** replace the files in `assets/img/` (`headshot.svg`, `project-1.svg`, …). You can use `.jpg` or `.png` files instead; just update the `src` in `index.html`. Aim for headshots about 640×640 and project images about 1280×800.
+Put a resume at `public/assets/resume.pdf`, or remove `resume` from `content/site.ts`.
 
-**Resume:** put your PDF at `assets/resume.pdf`, or delete the "Download resume" button.
+## Agents
+Each agent is a file in `agents/<name>/agent.md` (model, tools, system
+prompt) plus an environment in `environments/`. They're synced to your
+Anthropic Console with the `ant` CLI, which records their IDs in
+`claude-lock.json`:
 
-**Colors:** change the `--accent` and other tokens at the top of `styles.css`. Dark-mode values are in the two blocks below them.
-
-**Social preview:** some sites (e.g. Facebook, LinkedIn) don't show SVG previews. For best results, export a 1200×630 PNG, save it as `assets/img/og-image.png`, and update the `og:image` tag.
-
-## Previewing locally
-Double-click `index.html` to open it in your browser. Everything works when opened this way.
-
-Once the developer tools are installed (`xcode-select --install`, see Option B below), you can also serve it:
 ```sh
-cd ~/Desktop/"AI Projects"/portfolio
-python3 -m http.server 8000
-# then open http://localhost:8000
+ant apply --dry-run agents/*/agent.md environments/*.yaml   # preview
+ant apply agents/*/agent.md environments/*.yaml             # apply
 ```
 
-## Deploying to GitHub Pages
+**To add an agent:** add its `agent.md` and environment, run `ant apply`,
+add an entry to `src/lib/agents.ts`, then record a replay (below).
 
-**Name the repo `<your-username>.github.io`**: the site lives at `https://<your-username>.github.io`, and `404.html` works as-is. With any other repo name the URL becomes `https://<your-username>.github.io/<repo>/`, and you must edit the `/` paths in `404.html` to start with `/<repo>/`.
+**Recorded runs (replays):** start a live run of the agent, then
+`npm run record-replay -- <session_id> --name <agent>-2` saves it to
+`content/replays/`. Add the name to the front of that agent's `replays` in
+`src/lib/agents.ts`; the first one is shown. A replay keeps only what a
+visitor saw, not session IDs or invite names.
 
-### Option A: Upload in the browser (no git needed)
-1. On github.com, click **New repository**, name it as described above, make it **Public**, and click **Create**.
-2. Click **uploading an existing file** and drag in *everything inside* this folder (not the folder itself). Commit.
-3. Go to **Settings → Pages**, set **Source: Deploy from a branch**, **Branch: main / (root)**, and click **Save**.
-4. Wait a minute or two, then open the URL shown on that page.
+## Invites and limits
+- **Make an invite:** `npm run invite -- acme --days 30 --site https://your-site`
+  prints a link. Opening it stores the invite in a cookie. The name ("acme")
+  shows up in limits and in the Console's session list.
+- **Cancel one invite:** add its name to `INVITE_DENYLIST`. **Cancel all:**
+  change `INVITE_SECRET`.
+- **Limits:** one run at a time and `LIVE_RUNS_PER_DAY` (5) runs per invite
+  per day, and `MONTHLY_SPEND_CAP_CENTS` ($25) across everyone. Each run
+  also has its own cap ($1.00 research, $0.25 hello), and the Console
+  workspace spend limit is the final backstop.
+- The limits are stored in Upstash Redis. Without it, production refuses
+  live runs (recorded runs still work).
 
-To update the site later, upload the changed files the same way.
+All settings are listed in `.env.example`.
 
-### Option B: git
-```sh
-xcode-select --install          # one-time; installs git (approve the macOS dialog)
-cd ~/Desktop/"AI Projects"/portfolio
-git init -b main
-git add .
-git commit -m "Initial portfolio"
-git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-git push -u origin main
-```
-Then enable Pages as in step 3 of Option A. After that, every `git push` updates the site.
+## Deploying (Vercel)
+1. Import this GitHub repo into Vercel (framework: Next.js) from `main`.
+2. In the project's settings, add `ANTHROPIC_API_KEY` (a key from the
+   Console workspace the agents live in), a new `INVITE_SECRET` and
+   `SITE_URL`.
+3. Add Upstash Redis from Vercel's Marketplace (Storage) and connect it to
+   the project; it sets the Redis settings for you.
+4. Redeploy. Every push to `main` then deploys.
+
+GitHub Pages can't run this site (it needs a server) and is turned off.

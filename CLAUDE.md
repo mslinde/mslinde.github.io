@@ -1,30 +1,42 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+@AGENTS.md
 
 ## What this is
-Mark Slinde's one-page portfolio: plain HTML, CSS and JS with no build step, no package manager, no tests and no linter. It is set up for GitHub Pages from `main` (repo root) at https://mslinde.github.io, but **the site is unpublished on purpose while it's in progress** (since 2026-12-16): pushes to `main` deploy nothing and the URL returns GitHub's "Site not found" 404. Don't re-enable Pages or suggest going live unless the user asks. To republish, the user sets repo Settings → Pages → Source to "Deploy from a branch", `main` / root; after that every push goes live within a minute or two. The repo itself stays public, so commit and push only when the user explicitly asks.
+Mark Slinde's portfolio: Next.js 16 (App Router, TypeScript, CSS Modules) with a page per AI agent. Agents are Claude Managed Agents (beta). Visitors watch recorded runs; invited visitors run agents live. README.md covers usage; this file covers what to know when changing it.
 
-Most content is still placeholder (see the table in README.md). Don't invent real content (bio, contact email, links). Ask the user for it.
+**Status:** not published. GitHub Pages is off (it can't run this site). Deployment to Vercel (Phase 7 of `~/.claude/plans/e1f7239f-6dd9-4b4d-9e08-44d758efe678-drafts/plan-for-review.md`) hasn't happened. Don't make the site public, or suggest it, unless the user asks.
 
-## Preview and verify
-- Open `index.html` directly in a browser; everything works over `file://`. Or run `python3 -m http.server 8000`.
-- Headless check: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1280,1800 --screenshot=out.png file://…/index.html`. Use `--dump-dom` plus a temporary injected `<script>` that writes results to `document.title` to read layout values. Add `--virtual-time-budget=3000` so timers run.
-  - Smooth scrolling doesn't run in headless mode. Pass `--force-prefers-reduced-motion` to test scroll positions.
-  - Headless enforces a ~500px minimum viewport, so "375px" screenshots are really 500px wide.
-- Do test edits (extra cards, injected scripts) on a copy in the scratchpad, never in the repo.
-- Once Pages is republished: after pushing, poll `curl -s https://mslinde.github.io/?t=$RANDOM` for the new markup to confirm the deploy. Pages caches responses for up to 10 minutes, so stale copies can persist briefly.
+Most content in `content/` is placeholder. Don't invent real content (bio, email, links); ask the user. Refer to Mark by name in content, prompts and messages, not with pronouns.
+
+## Rules for actions with outside effects
+- **Git:** the repo is public. Commit and push only when asked, and check the diff for secrets first. `main` is what Vercel will deploy. Repo-local identity: `mslinde <mslinde@users.noreply.github.com>`; pushes authenticate through the macOS Keychain. Commit messages end with the Co-Authored-By line from the session's attribution instructions.
+- **Secrets:** never commit `.env*` files (except `.env.example`, which holds no values), never take keys or tokens through chat, never print `ant` credentials.
+- **`ant apply`:** show the `--dry-run` output and apply only after the user says so. Never use `--force` or `--prune` without being asked. Commit the updated `claude-lock.json` with the agent change.
+- **Live runs cost money** (hello about 2¢, research about 25¢). Say so before starting one, prefer hello for plumbing tests, and test UI changes against replays when possible. Don't delete or archive sessions.
+
+## Commands
+- `npm run dev` / `npm run build` / `npm start` / `npm run lint`; `npx tsc --noEmit` for types (run `npx next typegen` first after adding routes: route handlers use the generated `RouteContext` type).
+- `DEV_INVITE=1 npm run dev`: every visitor is invited (dev only). Limits then use an in-memory store.
+- `npm run invite -- <name> [--days N] [--site URL]`, `npm run record-replay -- <session_id> --name <name>`. Scripts are TypeScript run directly by Node, so their relative imports need `.ts` extensions and the files they import can't use `server-only` or path aliases.
 
 ## Architecture
-- **`index.html`:** one page, with sections `#about`, `#projects`, `#experience`, `#contact`. Projects are `<article class="card">` blocks inside `.carousel > .cards`. Adding a project means copying a card plus an `assets/img/project-N.svg` (640×400 gradient placeholder).
-- **`styles.css`:** all colors are custom-property tokens on `:root`. Dark mode redefines them twice: under `@media (prefers-color-scheme: dark)` with `:root:not([data-theme="light"])`, and under `:root[data-theme="dark"]`. Any token change must touch all three blocks. Component colors use only tokens.
-- **`script.js`:** one IIFE with independent blocks: footer year, mobile nav, theme toggle (saves `localStorage.theme`) and the projects carousel. The page must work without it (its header says so). Keep new behavior progressive:
-  - The carousel is a native horizontal scroll-snap track. Without JS it scrolls with a thin scrollbar.
-  - JS adds `.is-enhanced` to `.carousel`, which hides the scrollbar. It shows the arrow buttons (which start `hidden`) only when the track overflows. Each click pages by `clientWidth` plus the grid gap.
-- **Theme before first paint:** an inline `<script>` in the `<head>` of both `index.html` and `404.html` applies the saved theme so the page doesn't flash the wrong colors. Keep the two copies in sync.
-- **`404.html`:** uses absolute `/` paths, because Pages serves it at any bad URL. This works only because the repo is named `mslinde.github.io`.
-- **The name appears in several places:** `<title>`/meta/og tags, the header logo initials, the hero, the footer, `404.html`, `favicon.svg` and `assets/img/og-image.svg`.
+- `content/*.ts`: site copy. `src/lib/agents.ts`: agent registry (slug, page text, lock-file keys, replays, per-run cap).
+- `agents/*/agent.md`, `environments/*.yaml`, `claude-lock.json`: Managed Agents definitions and their IDs (written by `ant apply`).
+- **Live run flow:** `RunForm` POSTs `/api/agents/[slug]/sessions` (invite, limits via `lib/limits.ts`, then `sessions.create` with a `budget` cap and metadata `{site, agent, invite, month}`). It then reads `/api/sessions/[id]/stream`, which checks the session's metadata matches the visitor's invite, opens the upstream stream first, replays history deduped by event ID, follows live events, denies tool calls waiting for approval, settles the run's cost on the terminal event, and sends SSE. The browser's `EventSource` reconnects; history replay makes that lossless.
+- `lib/session-events.ts` converts upstream events to `TranscriptEvent` (`lib/transcript.ts`), dropping page contents. `Transcript` renders them for live runs and replays alike; `reduceTranscript` dedupes by id.
+- **Invites:** `lib/invite-code.ts` (HMAC `name.expiry.sig`, no framework imports, used by `src/proxy.ts`, server code and the script). `proxy.ts` sets the httpOnly cookie, strips `?invite=`, and returns real 404s for unknown `/agents/<slug>`.
+- **Limits:** `lib/limits.ts` reserves a run's full cap against the month at start and settles the real cost when the stream sees the end; unwatched runs keep the reservation. Upstash in production; memory store in dev; refuses live runs in production without Upstash.
+- **Theme:** inline pre-paint script in `layout.tsx`; three token blocks in `globals.css` (light, `prefers-color-scheme: dark` without `data-theme="light"`, and `data-theme="dark"`). Any token change touches all three.
+- Pieces that work without JS: nav links, carousel (native scroll-snap), replays (prerendered finished run). Keep new behavior progressive.
 
-## Git
-- Repo-local identity: `mslinde <mslinde@users.noreply.github.com>`. Pushes authenticate through the macOS Keychain.
-- Commit messages end with the Co-Authored-By line from the session's attribution instructions.
+## Next.js 16 gotchas met here
+- `cacheComponents` is on: request data (`cookies()`) must be inside `<Suspense>`; no `Date.now()`/`new Date()` during render; file reads need `"use cache"` (see `lib/replays.ts`).
+- `notFound()` in a streamed page returns status 200, hence the 404 in `proxy.ts`.
+- Middleware is called `proxy` and runs on Node.js. Its `config.matcher` must be static.
+- Lint requires `<Link>` for internal links to `/`.
+
+## Verifying changes
+- Lint, types and `npm run build` must pass. Check the dev server log for errors after loading pages.
+- Browser checks: headless Chrome with the DevTools protocol (`--remote-debugging-port`), driven by a Node script. Headless enforces a ~500px minimum width; smooth scrolling doesn't run, so emulate reduced motion to test scroll positions.
+- Do test edits on a copy in the scratchpad, never in the repo. Turbopack won't follow a symlinked `node_modules`: clone it with `cp -c -R`.

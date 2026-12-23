@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Old static site, kept until the port is done (Phase 8 deletes it).
-    "script.js",
   ]),
 ]);
 
