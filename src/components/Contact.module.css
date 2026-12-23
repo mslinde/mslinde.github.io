@@ -1,0 +1,4 @@
+.contact { text-align: center; }
+.contact :global(.lead) { margin: 0 auto 24px; }
+.contact :global(.btn) { overflow-wrap: anywhere; }
+.socials { list-style: none; padding: 0; margin: 28px 0 0; display: flex; justify-content: center; gap: 24px; font-weight: 600; }

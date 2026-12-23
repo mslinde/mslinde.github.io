@@ -1,0 +1,12 @@
+.grid {
+  list-style: none; padding: 0; margin: 8px 0 0;
+  display: grid; gap: 24px;
+}
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 24px; display: flex; flex-direction: column;
+}
+.card > p { color: var(--muted); }
+.link { margin-top: auto; font-weight: 600; }

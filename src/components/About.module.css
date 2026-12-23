@@ -1,0 +1,6 @@
+.grid { display: grid; gap: 32px; align-items: start; }
+.headshot { width: min(260px, 70%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--border); }
+@media (min-width: 768px) {
+  .grid { grid-template-columns: 280px 1fr; gap: 56px; }
+  .headshot { width: 100%; border-radius: var(--radius); }
+}

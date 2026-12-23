@@ -1,0 +1,19 @@
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.inner { display: flex; align-items: center; gap: 12px; height: 64px; }
+.logo {
+  font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em;
+  color: var(--text); text-decoration: none; margin-right: auto;
+}
+
+/* Shared by the menu button (Nav) and the theme toggle */
+.iconButton {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  cursor: pointer;
+}

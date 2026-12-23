@@ -1,0 +1,10 @@
+.timeline { list-style: none; padding: 0; margin: 0 0 32px; border-left: 2px solid var(--border); }
+.timeline li { position: relative; padding: 0 0 28px 24px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg-alt);
+}
+.timeline .when { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.2em; }
+.timeline h3 { margin-bottom: 0.25em; }
+.timeline p:last-child { margin-bottom: 0; color: var(--muted); }

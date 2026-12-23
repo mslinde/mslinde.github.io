@@ -1,0 +1,29 @@
+.head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 1rem; }
+.head h2 { margin: 0; }
+.controls { display: flex; gap: 8px; }
+.btn {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.btn[hidden] { display: none; }
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.cards {
+  display: grid; gap: 24px;
+  grid-auto-flow: column; grid-auto-columns: 85%;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 6px 0 12px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+/* The arrows are active (the component hydrated): hide the scrollbar.
+   Without JS it stays as the fallback. */
+.enhanced .cards { scrollbar-width: none; }
+.enhanced .cards::-webkit-scrollbar { display: none; }
+.cards:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+@media (min-width: 640px) { .cards { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (min-width: 960px) { .cards { grid-auto-columns: calc((100% - 48px) / 3); } }
+@media (prefers-reduced-motion: reduce) { .cards { scroll-behavior: auto; } }

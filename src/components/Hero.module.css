@@ -1,0 +1,5 @@
+.hero { padding: 88px 0 72px; }
+@media (min-width: 960px) { .hero { padding: 140px 0 120px; } }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4.75rem); letter-spacing: -0.02em; margin-bottom: 0.15em; }
+.tagline { font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--muted); font-weight: 500; }
+.ctaRow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

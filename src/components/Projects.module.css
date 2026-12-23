@@ -1,0 +1,12 @@
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+  transition: transform 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; border-bottom: 1px solid var(--border); }
+.body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.body p { color: var(--muted); }
+.links { margin: auto 0 0; display: flex; gap: 16px; font-weight: 600; }
