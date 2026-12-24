@@ -71,6 +71,12 @@ visitor saw, not session IDs or invite names.
 
 All settings are listed in `.env.example`.
 
+## Keeping the site private
+Set `SITE_PRIVATE` to `1` in Vercel (Settings → Environment Variables) and
+redeploy. Every page then needs an invite: open your own invite link to see
+the site, and everyone else gets a "not public yet" page. To go public,
+delete the setting and redeploy.
+
 ## Deploying (Vercel)
 1. Import this GitHub repo into Vercel (framework: Next.js) from `main`.
 2. In the project's settings, add `ANTHROPIC_API_KEY` (a key from the

@@ -5,7 +5,7 @@
 ## What this is
 Mark Slinde's portfolio: Next.js 16 (App Router, TypeScript, CSS Modules) with a page per AI agent. Agents are Claude Managed Agents (beta). Visitors watch recorded runs; invited visitors run agents live. README.md covers usage; this file covers what to know when changing it.
 
-**Status:** not published. GitHub Pages is off (it can't run this site). Deployment to Vercel (Phase 7 of `~/.claude/plans/e1f7239f-6dd9-4b4d-9e08-44d758efe678-drafts/plan-for-review.md`) hasn't happened. Don't make the site public, or suggest it, unless the user asks.
+**Status:** deployed on Vercel from `main` at https://mslinde-portfolio.vercel.app, kept private with `SITE_PRIVATE=1` (every page needs an invite) while the content is built out. GitHub Pages is off (it can't run this site). Don't make the site public, or suggest it, unless the user asks. The production invite secret is in `.env.production.local` (gitignored): read it inside `$(...)` when making invites, never print it.
 
 Most content in `content/` is placeholder. Don't invent real content (bio, email, links); ask the user. Refer to Mark by name in content, prompts and messages, not with pronouns.
 
@@ -25,7 +25,7 @@ Most content in `content/` is placeholder. Don't invent real content (bio, email
 - `agents/*/agent.md`, `environments/*.yaml`, `claude-lock.json`: Managed Agents definitions and their IDs (written by `ant apply`).
 - **Live run flow:** `RunForm` POSTs `/api/agents/[slug]/sessions` (invite, limits via `lib/limits.ts`, then `sessions.create` with a `budget` cap and metadata `{site, agent, invite, month}`). It then reads `/api/sessions/[id]/stream`, which checks the session's metadata matches the visitor's invite, opens the upstream stream first, replays history deduped by event ID, follows live events, denies tool calls waiting for approval, settles the run's cost on the terminal event, and sends SSE. The browser's `EventSource` reconnects; history replay makes that lossless.
 - `lib/session-events.ts` converts upstream events to `TranscriptEvent` (`lib/transcript.ts`), dropping page contents. `Transcript` renders them for live runs and replays alike; `reduceTranscript` dedupes by id.
-- **Invites:** `lib/invite-code.ts` (HMAC `name.expiry.sig`, no framework imports, used by `src/proxy.ts`, server code and the script). `proxy.ts` sets the httpOnly cookie, strips `?invite=`, and returns real 404s for unknown `/agents/<slug>`.
+- **Invites:** `lib/invite-code.ts` (HMAC `name.expiry.sig`, no framework imports, used by `src/proxy.ts`, server code and the script). `proxy.ts` sets the httpOnly cookie, strips `?invite=`, gates every page behind an invite when `SITE_PRIVATE=1`, and returns real 404s for unknown `/agents/<slug>`.
 - **Limits:** `lib/limits.ts` reserves a run's full cap against the month at start and settles the real cost when the stream sees the end; unwatched runs keep the reservation. Upstash in production; memory store in dev; refuses live runs in production without Upstash.
 - **Theme:** inline pre-paint script in `layout.tsx`; three token blocks in `globals.css` (light, `prefers-color-scheme: dark` without `data-theme="light"`, and `data-theme="dark"`). Any token change touches all three.
 - Pieces that work without JS: nav links, carousel (native scroll-snap), replays (prerendered finished run). Keep new behavior progressive.
@@ -39,4 +39,5 @@ Most content in `content/` is placeholder. Don't invent real content (bio, email
 ## Verifying changes
 - Lint, types and `npm run build` must pass. Check the dev server log for errors after loading pages.
 - Browser checks: headless Chrome with the DevTools protocol (`--remote-debugging-port`), driven by a Node script. Headless enforces a ~500px minimum width; smooth scrolling doesn't run, so emulate reduced motion to test scroll positions.
+- `npm start` locally loads `.env.production.local` (the production invite secret), which overrides `.env.local`. To test invites against a local production build, start it with `INVITE_SECRET="$(grep '^INVITE_SECRET=' .env.local | cut -d= -f2-)" npm start`.
 - Do test edits on a copy in the scratchpad, never in the repo. Turbopack won't follow a symlinked `node_modules`: clone it with `cp -c -R`.
