@@ -4,7 +4,7 @@ import styles from "./AgentsSection.module.css";
 
 export default function AgentsSection() {
   return (
-    <section id="agents" className="section">
+    <section id="agents" className="section section-alt">
       <div className="container">
         <h2>Agents I&apos;ve built</h2>
         <p className="lead">

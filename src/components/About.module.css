@@ -4,3 +4,5 @@
   .grid { grid-template-columns: 280px 1fr; gap: 56px; }
   .headshot { width: 100%; border-radius: var(--radius); }
 }
+.strengths { padding-left: 1.2em; margin: 0 0 1em; }
+.strengths li { margin-bottom: 0.75em; }

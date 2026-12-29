@@ -28,7 +28,7 @@ Most content in `content/` is placeholder. Don't invent real content (bio, email
 - **Invites:** `lib/invite-code.ts` (HMAC `name.expiry.sig`, no framework imports, used by `src/proxy.ts`, server code and the script). `proxy.ts` sets the httpOnly cookie, strips `?invite=`, gates every page behind an invite when `SITE_PRIVATE=1`, and returns real 404s for unknown `/agents/<slug>`.
 - **Limits:** `lib/limits.ts` reserves a run's full cap against the month at start and settles the real cost when the stream sees the end; unwatched runs keep the reservation. Upstash in production; memory store in dev; refuses live runs in production without Upstash.
 - **Theme:** inline pre-paint script in `layout.tsx`; three token blocks in `globals.css` (light, `prefers-color-scheme: dark` without `data-theme="light"`, and `data-theme="dark"`). Any token change touches all three.
-- Pieces that work without JS: nav links, carousel (native scroll-snap), replays (prerendered finished run). Keep new behavior progressive.
+- Pieces that work without JS: nav links, replays (prerendered finished run). Keep new behavior progressive.
 
 ## Next.js 16 gotchas met here
 - `cacheComponents` is on: request data (`cookies()`) must be inside `<Suspense>`; no `Date.now()`/`new Date()` during render; file reads need `"use cache"` (see `lib/replays.ts`).

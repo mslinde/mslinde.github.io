@@ -20,6 +20,15 @@ export default function About() {
           {about.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+          <h3>{about.strengthsHeading}</h3>
+          <ul className={styles.strengths}>
+            {about.strengths.map((s) => (
+              <li key={s.label}>
+                <strong>{s.label}:</strong> {s.text}
+              </li>
+            ))}
+          </ul>
+          <p>{about.closing}</p>
           <h3>Skills</h3>
           <ul className="tags">
             {about.skills.map((s, i) => (

@@ -26,15 +26,13 @@ Most text is still placeholder. Edit these files:
 
 | What | Where |
 |---|---|
-| Name, tagline, about text, skills, email, social links, resume link | `content/site.ts` |
-| Projects | `content/projects.ts` |
+| Name, tagline, about text, skills, email, social links | `content/site.ts` |
 | Experience timeline | `content/experience.ts` |
+| Causes | `content/causes.ts` |
 | Agents (descriptions, example prompts, cost caps) | `src/lib/agents.ts` |
-| Images (headshot, project images, social preview) | `public/assets/img/` |
+| Images (headshot, social preview) | `public/assets/img/` |
 | Browser-tab icon | `src/app/icon.svg` |
 | Colors | tokens at the top of `src/app/globals.css` (light, then two dark-mode blocks) |
-
-Put a resume at `public/assets/resume.pdf`, or remove `resume` from `content/site.ts`.
 
 ## Agents
 Each agent is a file in `agents/<name>/agent.md` (model, tools, system

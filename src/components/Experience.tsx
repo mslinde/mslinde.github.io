@@ -1,10 +1,9 @@
 import { experience } from "@content/experience";
-import { site } from "@content/site";
 import styles from "./Experience.module.css";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section-alt">
+    <section id="experience" className="section">
       <div className="container">
         <h2>Experience</h2>
         <ol className={styles.timeline}>
@@ -16,9 +15,6 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <a className="btn btn-ghost" href={site.resume} download>
-          Download resume (PDF)
-        </a>
       </div>
     </section>
   );
