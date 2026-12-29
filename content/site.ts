@@ -13,7 +13,7 @@ export const site = {
   hero: {
     tagline: "Creating Value and Building Relationships in Industrial and Enterprise Tech",
     location: "Based in the Los Angeles Metropolitan Area",
-    lead: "I turn complex business needs into technology-based solutions that people use, from the first discovery call to rollout.",
+    lead: "From the first discovery call to rollout, I turn complex business needs into technology-based solutions.",
   },
 
   about: {
